@@ -5,8 +5,8 @@
 
 [node name="Main" type="Node" unique_id=494448974]
 
-[node name="player" parent="." unique_id=973859490 instance=ExtResource("1_glv2v")]
-position = Vector2(152, 104)
+[node name="Player" parent="." unique_id=973859490 instance=ExtResource("1_glv2v")]
+position = Vector2(601, 346)
 
-[node name="chaser_dumb" parent="." unique_id=345094009 instance=ExtResource("2_uu6xs")]
-position = Vector2(584, 385)
+[node name="ChaserDumb" parent="." unique_id=345094009 instance=ExtResource("2_uu6xs")]
+position = Vector2(816, 502)
