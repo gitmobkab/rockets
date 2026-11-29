@@ -2,19 +2,24 @@
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://d7t1yp7nf3h2" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://cvk1njq0twf6n" path="res://movement_component.gd" id="3_i3pqv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ic3pp"]
 radius = 5.0
 height = 18.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=973859490]
+[node name="Player" type="CharacterBody2D" unique_id=973859490]
 motion_mode = 1
 script = ExtResource("1_onrkg")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=530477329]
-shape = SubResource("CapsuleShape2D_ic3pp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=672184040]
 texture_filter = 1
 scale = Vector2(0.140625, 0.1796875)
 texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=530477329]
+shape = SubResource("CapsuleShape2D_ic3pp")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1692740878]
+script = ExtResource("3_i3pqv")
+metadata/_custom_type_script = "uid://cvk1njq0twf6n"

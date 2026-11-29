@@ -1,19 +1,23 @@
 extends CharacterBody2D
-@onready var sprite_2d: Sprite2D = $Sprite2D
 
-@export var SPEED: float = 300.0
-@export var MAX_STEERING_FORCE: float = 1000.0
+@onready var movement_component: MovementComponent = $MovementComponent
+
+@export var speed: float = 300.0
+@export var steer_force: float = 50.0
+
+#signal player_ready(reference: CharacterBody2D)
+
+func _ready() -> void:
+	GameManager.player_node = self
 
 func _physics_process(_delta: float) -> void:
-	
-	var current_direction := Input.get_vector("left", "right", "up", "down")
-
-	if current_direction != Vector2.ZERO:
-		rotation = Vector2.UP.angle_to(current_direction)
-
-	var desired_velocity: Vector2 = current_direction * SPEED
-	var steering: Vector2 = desired_velocity - velocity
-
-	velocity += steering.limit_length(MAX_STEERING_FORCE)
-
+	var desired_direction := Input.get_vector("left", "right", "up", "down")
+	if desired_direction.is_zero_approx():
+		return
+	var desired_velocity := desired_direction * speed
+	var steering_velocity := movement_component.get_steer_velocity(desired_velocity,
+		velocity, steer_force
+	)
+		
+	velocity += steering_velocity
 	move_and_slide()
