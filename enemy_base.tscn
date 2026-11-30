@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://qk1ip5jr7gm1"]
+
+[ext_resource type="Script" uid="uid://b345pq7pr2h00" path="res://enemy_base.gd" id="1_edvsq"]
+[ext_resource type="Script" uid="uid://cvk1njq0twf6n" path="res://movement_component.gd" id="2_8njqh"]
+
+[node name="EnemyBase" type="CharacterBody2D" unique_id=1896860959]
+script = ExtResource("1_edvsq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1744747979]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=93003235]
+
+[node name="LifetimeTimer" type="Timer" parent="." unique_id=650313861]
+one_shot = true
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1646778731]
+script = ExtResource("2_8njqh")
+metadata/_custom_type_script = "uid://cvk1njq0twf6n"
+
+[node name="WarnEffectTimer" type="Timer" parent="." unique_id=1324361649]
+one_shot = true
+
+[connection signal="timeout" from="LifetimeTimer" to="." method="_on_lifetime_timer_timeout"]
+[connection signal="timeout" from="WarnEffectTimer" to="." method="_on_warn_effect_timer_timeout"]
