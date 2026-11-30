@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bp4ssm22gujfl"]
+
+[ext_resource type="PackedScene" uid="uid://qk1ip5jr7gm1" path="res://enemy_base.tscn" id="1_goiku"]
+[ext_resource type="Script" uid="uid://crw25hqq48knv" path="res://chaser.gd" id="2_4etkt"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_q5nk1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ic3pp"]
+
+[node name="Chaser" unique_id=1896860959 instance=ExtResource("1_goiku")]
+script = ExtResource("2_4etkt")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1744747979 groups=["enemy"]]
+modulate = Color(2.0300002, 0, 0, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_q5nk1")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=93003235]
+shape = SubResource("RectangleShape2D_ic3pp")
