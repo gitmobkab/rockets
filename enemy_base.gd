@@ -17,8 +17,10 @@ extends CharacterBody2D
 @export var max_effect_interval: float = 0.03
 
 var acceleration := Vector2.ZERO
+var chase_context: ChaseContext
 var _warn_thresold: float
 var _already_warning: bool = false
+
 
 @onready var lifetime_timer: Timer = $LifetimeTimer
 @onready var movement_component: MovementComponent = $MovementComponent
@@ -29,32 +31,20 @@ func _ready() -> void:
 	_warn_thresold = lifetime * warn_percent
 
 func _physics_process(_delta: float) -> void:
-	feature_not_implemented("physics_process()")
+	if can_warn():
+		warn()
 
+func get_target_pos() -> Vector2:
+	return chase_context.get_target_pos()
 
-func _on_lifetime_timer_timeout() -> void:
-	explode()
-
+func get_target_velocity() -> Vector2:
+	return chase_context.get_target_velocity()
 
 func can_warn() -> bool:
 	return (!_already_warning and lifetime_timer.time_left <= _warn_thresold)
 
-# TODO: Visual effect
 func warn():
 	_already_warning = true
-	_warning_effect()
-
-func _warning_effect():
-	visible = !visible
-	var warning_effect_progress := 1 - (
-		lifetime_timer.time_left / _warn_thresold
-	)
-	var wait_time := lerpf(min_effect_interval,
-		max_effect_interval, warning_effect_progress
-	)
-	warn_effect_timer.start(wait_time)
-
-func _on_warn_effect_timer_timeout() -> void:
 	_warning_effect()
 
 func explode():
@@ -72,3 +62,20 @@ func seek(target: Vector2):
 func feature_not_implemented(feature: String):
 	var msg := "{feature} not implemented".format({"feature": feature})
 	assert(false, msg)
+
+
+func _warning_effect():
+	visible = !visible
+	var warning_effect_progress := 1 - (
+		lifetime_timer.time_left / _warn_thresold
+	)
+	var wait_time := lerpf(min_effect_interval,
+		max_effect_interval, warning_effect_progress
+	)
+	warn_effect_timer.start(wait_time)
+
+func _on_warn_effect_timer_timeout() -> void:
+	_warning_effect()
+
+func _on_lifetime_timer_timeout() -> void:
+	explode()
