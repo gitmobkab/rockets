@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d85vpylwvs4w"]
+
+[ext_resource type="Script" uid="uid://cs01vhso6mwc0" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://bc6hjqdx50pti" path="res://enemy_spawner.tscn" id="3_7jktm"]
+
+[node name="Game" type="Node" unique_id=494448974]
+script = ExtResource("1_feb5d")
+
+[node name="Player" parent="." unique_id=973859490 instance=ExtResource("2_fc0e3")]
+position = Vector2(601, 346)
+
+[node name="EnemySpawner" parent="." unique_id=1239544886 instance=ExtResource("3_7jktm")]
