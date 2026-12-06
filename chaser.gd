@@ -1,9 +1,9 @@
+class_name Chaser
 extends EnemyBase
 
 func _physics_process(_delta: float):
-	if can_warn():
-		warn()
-	var target := GameManager.get_target_position()
+	super._physics_process(_delta)
+	var target := get_target_pos()
 	var steer_velocity = seek(target)
 	velocity += steer_velocity
 	
